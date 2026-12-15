@@ -11,8 +11,9 @@ const caseStudies = defineCollection({
     .object({
       // engagement = client or employer work; project = own build / PoC;
       // research = papers; resource = tools and deliverables;
-      // note = short, sourced field notes on current events (AI security).
-      type: z.enum(['engagement', 'project', 'research', 'resource', 'note']).default('engagement'),
+      // note = short, sourced field notes on current events (AI security);
+      // working-paper = work in progress published early and updated in place.
+      type: z.enum(['engagement', 'project', 'research', 'resource', 'note', 'working-paper']).default('engagement'),
       title: z.string(),
       summary: z.string(),
       sector: z.string().optional(),
