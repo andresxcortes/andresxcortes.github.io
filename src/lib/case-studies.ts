@@ -9,6 +9,7 @@ export const typeLabels: Record<CaseType, string> = {
   research: 'Research',
   resource: 'Resource',
   note: 'Field note',
+  'working-paper': 'Working paper',
 };
 
 /** Published entries, newest first (undated last). Drafts are visible only in `npm run dev`. */
