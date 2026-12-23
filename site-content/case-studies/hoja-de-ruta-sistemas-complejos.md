@@ -22,7 +22,7 @@ Es un orden posible para estudiar, con materiales, proyectos y formas de comprob
 
 Es una iniciativa personal, sin vínculo con la UBA. La selección de recursos y las horas estimadas son mías.
 
-*Aclaración: colaboro con [421](https://www.421.news/es/), una revista creada por quien dirige la carrera.*
+*Aclaración: colaboro con [421](https://www.421.news/es/), una revista creada por Juan Ruocco. El director de la carrera es uno de sus dueños.*
 
 ## El mapa: ocho habilidades
 
