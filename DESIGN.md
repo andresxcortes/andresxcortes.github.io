@@ -51,6 +51,7 @@ Black, blue and white, one dark theme. Neutrals are pure gray (no green underton
 - `ink` / `muted`: primary and secondary text.
 - `signal` (amber): in-progress and draft states only.
 - Type tags use blue and gray families, never green or purple.
+- Diagram groups: when a diagram and its boxes share a legend (e.g. the complex-systems roadmap), use blue `#4C9FFF`, cyan `#4FD1E8`, coral `#FF8068` and pink `#FF8FC7`, always with a text label. Nowhere else.
 
 ## Typography
 Manrope (variable, self-hosted via Fontsource) for name, headings and body; JetBrains Mono for small labels. Letter-spacing 0. Reader layout (`reader: true`) keeps Source Serif 4, ~18px, line height 1.68, 68ch.
