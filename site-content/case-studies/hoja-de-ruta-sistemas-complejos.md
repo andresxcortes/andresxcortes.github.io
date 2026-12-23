@@ -22,7 +22,7 @@ Es un orden posible para estudiar, con materiales, proyectos y formas de comprob
 
 Es una iniciativa personal y no representa a la UBA. La selección de recursos y las horas estimadas son mías.
 
-*Aclaración: soy egresado de la UBA y colaboro con [421](https://www.421.news/es/), una revista creada por Juan Ruocco. El director de la carrera es uno de sus dueños.*
+*Aclaración: soy egresado de la Facultad de Ciencias Económicas de la UBA (Licenciatura en Sistemas de Información) y candidato a magíster en Ciberdefensa y Ciberseguridad. También colaboro con [421](https://www.421.news/es/), una revista creada por Juan Ruocco. El director de la carrera es uno de sus dueños.*
 
 ## El mapa: ocho habilidades
 
