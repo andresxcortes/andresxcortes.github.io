@@ -20,9 +20,9 @@ Es un orden posible para estudiar, con materiales, proyectos y formas de comprob
 
 **No reemplaza a la carrera.** No otorga un título ni habilita a ejercer nada. Tampoco reproduce lo que pasa en un aula: docentes que corrigen un error a tiempo, compañeros que discuten tu idea, trabajo en equipo, años de conversación. Si podés cursar una carrera universitaria, esta guía puede servirte de preparación o de complemento.
 
-Es una iniciativa personal, sin vínculo con la UBA. La selección de recursos y las horas estimadas son mías.
+Es una iniciativa personal y no representa a la UBA. La selección de recursos y las horas estimadas son mías.
 
-*Aclaración: colaboro con [421](https://www.421.news/es/), una revista creada por Juan Ruocco. El director de la carrera es uno de sus dueños.*
+*Aclaración: soy egresado de la UBA y colaboro con [421](https://www.421.news/es/), una revista creada por Juan Ruocco. El director de la carrera es uno de sus dueños.*
 
 ## El mapa: ocho habilidades
 
