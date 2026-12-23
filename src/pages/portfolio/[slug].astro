@@ -396,6 +396,158 @@ if (reader) {
     height: auto;
   }
 
+  /* ---------- Expandable boxes in Markdown: <details class="fold"> ---------- */
+  .case-body :global(.fold) {
+    margin: 0 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    scroll-margin-top: 5.5rem;
+    transition: border-color 0.18s ease;
+  }
+
+  /* Colour groups: four tones for diagrams and boxes that share a legend */
+  .case-body :global(.tone-lenguajes) {
+    --tone: #4c9fff;
+  }
+
+  .case-body :global(.tone-modelos) {
+    --tone: #4fd1e8;
+  }
+
+  .case-body :global(.tone-mundo) {
+    --tone: #ff8068;
+  }
+
+  .case-body :global(.tone-criterio) {
+    --tone: #ff8fc7;
+  }
+
+  .case-body :global(.fold[class*='tone-']) {
+    border-left: 4px solid var(--tone);
+  }
+
+  .case-body :global(.fold-index a[class*='tone-']) {
+    border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  }
+
+  .case-body :global(.fold[open]),
+  .case-body :global(.fold:hover) {
+    border-color: var(--tone, var(--accent));
+  }
+
+  .case-body :global(.fold > summary) {
+    position: relative;
+    display: block;
+    padding: 0.9rem 3rem 0.9rem 1.1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .case-body :global(.fold > summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  .case-body :global(.fold > summary:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .case-body :global(.fold > summary::after) {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1.3rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: solid var(--tone, var(--accent));
+    border-width: 0 2px 2px 0;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .case-body :global(.fold[open] > summary::after) {
+    transform: translateY(-30%) rotate(225deg);
+  }
+
+  .case-body :global(.fold-label) {
+    display: block;
+    color: var(--tone, var(--accent));
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .case-body :global(.fold > summary h3) {
+    margin: 0.1rem 0 0;
+    font-size: 1.1rem;
+  }
+
+  .case-body :global(.fold > :not(summary)) {
+    margin-inline: 1.1rem;
+  }
+
+  .case-body :global(.fold-index),
+  .case-body :global(.fold-nav) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .case-body :global(.fold-index) {
+    margin: 0 0 1.25rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .case-body :global(.fold-index a),
+  .case-body :global(.fold-index button) {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--tone, var(--accent));
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .case-body :global(.fold-index a:hover),
+  .case-body :global(.fold-index button:hover) {
+    border-color: var(--tone, var(--accent));
+  }
+
+  .case-body :global(.fold-nav) {
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.8rem 0 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case-body :global(.fold-nav a) {
+    text-decoration: none;
+  }
+
+  .case-body :global(.fold-nav a:hover) {
+    text-decoration: underline;
+  }
+
+  /* The sticky header wraps to two lines on phones */
+  @media (max-width: 640px) {
+    .case-body :global(.fold),
+    .case-body :global(.fold-index) {
+      scroll-margin-top: 7.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-body :global(.fold),
+    .case-body :global(.fold > summary::after) {
+      transition: none;
+    }
+  }
+
   .back {
     display: inline-block;
     margin-top: 2rem;
@@ -830,5 +982,47 @@ if (reader) {
     root.querySelector('.reader-mobile-toc')?.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) (e.currentTarget as HTMLDetailsElement).open = false;
     });
+  }
+</script>
+
+<script>
+  // Expandable boxes (<details class="fold">): links to a box open it, plus an open/close-all button.
+  const folds = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.fold'));
+  if (folds.length) {
+    const reveal = (hash: string) => {
+      const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      const box = target?.closest<HTMLDetailsElement>('details.fold');
+      if (!box) return;
+      box.open = true;
+      box.scrollIntoView();
+    };
+    // Covers repeated clicks on the same link, which do not fire hashchange
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link) requestAnimationFrame(() => reveal(link.hash));
+    });
+    window.addEventListener('hashchange', () => reveal(location.hash));
+    reveal(location.hash);
+
+    const index = document.querySelector<HTMLElement>('.fold-index');
+    if (index) {
+      const boxes = folds.filter((f) => index.querySelector(`a[href="#${f.id}"]`));
+      const es = Boolean(index.closest('[lang="es"]'));
+      const button = document.createElement('button');
+      button.type = 'button';
+      const allOpen = () => boxes.every((f) => f.open);
+      const label = () => {
+        button.textContent = allOpen() ? (es ? 'Cerrar todas' : 'Close all') : es ? 'Abrir todas' : 'Open all';
+      };
+      button.addEventListener('click', () => {
+        const open = !allOpen();
+        boxes.forEach((f) => (f.open = open));
+      });
+      boxes.forEach((f) => f.addEventListener('toggle', label));
+      label();
+      index.append(button);
+    }
+    // Print the full text
+    window.addEventListener('beforeprint', () => folds.forEach((f) => (f.open = true)));
   }
 </script>
